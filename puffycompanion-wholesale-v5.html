@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wholesale Terms & Partnership Guide — Puffy Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose-dust: #F7EAE8;
+    --petal: #F2D6D3;
+    --blush-deep: #E8B4B0;
+    --rose-mid: #D4877A;
+    --terracotta: #C05545;
+    --deep-rose: #7A2E3A;
+    --warm-white: #FDF8F6;
+    --cream: #FAF3F0;
+    --ink: #3A2828;
+    --deep: #2A1818;
+    --gold: #C49A6C;
+    --sage: #8EA48A;
+    --border: rgba(192,85,69,0.12);
+    --border-mid: rgba(192,85,69,0.20);
+  }
+  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--ink); overflow-x:hidden; }
+
+  /* ── TOP BAR ──────────────────────────────────────────────── */
+  .topbar {
+    background:var(--deep);
+    padding:14px 60px;
+    display:flex; align-items:center; justify-content:space-between;
+    position:sticky; top:0; z-index:100;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .topbar-logo { font-family:'Playfair Display',serif; font-size:19px; color:#fff; text-decoration:none; }
+  .topbar-logo span { color:var(--blush-deep); font-style:italic; }
+  .topbar-links { display:flex; gap:28px; align-items:center; }
+  .topbar-links a { font-size:12px; color:rgba(255,255,255,0.45); text-decoration:none; letter-spacing:0.07em; transition:color 0.2s; }
+  .topbar-links a:hover { color:rgba(255,255,255,0.9); }
+  .topbar-cta { background:var(--terracotta) !important; color:#fff !important; padding:9px 20px; border-radius:4px; font-weight:600; }
+  .print-btn { background:transparent; border:1px solid rgba(255,255,255,0.2); color:rgba(255,255,255,0.55); padding:7px 16px; border-radius:4px; font-size:11px; cursor:pointer; font-family:'DM Sans',sans-serif; letter-spacing:0.06em; transition:all 0.2s; }
+  .print-btn:hover { background:rgba(255,255,255,0.08); color:#fff; }
+
+  /* ── HERO BANNER ──────────────────────────────────────────── */
+  .terms-hero {
+    background:var(--deep);
+    padding:80px 60px 70px;
+    position:relative; overflow:hidden;
+  }
+  .terms-hero::before {
+    content:''; position:absolute; top:-120px; right:-80px;
+    width:440px; height:440px; border-radius:50%;
+    background:radial-gradient(circle, rgba(192,85,69,0.14) 0%, transparent 70%);
+  }
+  .terms-hero::after {
+    content:''; position:absolute; bottom:-80px; left:40%;
+    width:300px; height:300px; border-radius:50%;
+    background:radial-gradient(circle, rgba(232,180,176,0.07) 0%, transparent 70%);
+  }
+  .terms-hero-inner { max-width:960px; margin:0 auto; position:relative; z-index:1; }
+  .terms-hero-eyebrow { font-size:11px; letter-spacing:0.26em; text-transform:uppercase; color:var(--blush-deep); margin-bottom:24px; display:flex; align-items:center; gap:14px; }
+  .terms-hero-eyebrow::before { content:''; display:block; width:36px; height:1px; background:var(--blush-deep); }
+  .terms-hero h1 { font-family:'Playfair Display',serif; font-size:clamp(38px,4.5vw,62px); font-weight:700; color:#fff; line-height:1.08; margin-bottom:20px; }
+  .terms-hero h1 em { font-style:italic; color:var(--blush-deep); }
+  .terms-hero-sub { font-family:'Cormorant Garamond',serif; font-size:21px; font-style:italic; color:rgba(255,255,255,0.6); line-height:1.6; max-width:640px; margin-bottom:40px; }
+  .terms-meta { display:flex; gap:36px; padding-top:32px; border-top:1px solid rgba(255,255,255,0.08); }
+  .terms-meta-item { }
+  .terms-meta-label { font-size:10px; letter-spacing:0.2em; text-transform:uppercase; color:rgba(255,255,255,0.28); margin-bottom:5px; }
+  .terms-meta-value { font-size:14px; font-weight:500; color:rgba(255,255,255,0.72); }
+
+  /* ── LAYOUT: SIDEBAR + CONTENT ───────────────────────────── */
+  .terms-layout {
+    display:grid;
+    grid-template-columns:260px 1fr;
+    max-width:1200px; margin:0 auto;
+    gap:0; padding:0 60px 80px;
+  }
+
+  /* ── SIDEBAR TOC ──────────────────────────────────────────── */
+  .terms-sidebar {
+    padding:48px 0 48px;
+    border-right:1px solid var(--border);
+    position:sticky; top:56px; /* topbar height */
+    height:calc(100vh - 56px);
+    overflow-y:auto;
+    scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+  }
+  .toc-title { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--terracotta); font-weight:600; margin-bottom:20px; padding-right:24px; }
+  .toc-list { list-style:none; }
+  .toc-item { }
+  .toc-link {
+    display:block; padding:9px 24px 9px 0;
+    font-size:12px; color:var(--ink); opacity:0.45;
+    text-decoration:none; line-height:1.45;
+    border-left:2px solid transparent;
+    transition:all 0.2s;
+    cursor:pointer;
+  }
+  .toc-link:hover { opacity:0.8; color:var(--terracotta); }
+  .toc-link.active { opacity:1; color:var(--terracotta); border-left:2px solid var(--terracotta); padding-left:12px; font-weight:600; }
+  .toc-num { font-size:10px; opacity:0.55; margin-right:6px; font-family:'Playfair Display',serif; }
+  .toc-sep { height:1px; background:var(--border); margin:14px 24px 14px 0; }
+
+  /* ── MAIN CONTENT ───────────────────────────────────────── */
+  .terms-content { padding:56px 0 56px 64px; }
+  
+  /* ── OPENER CALLOUT ───────────────────────────────────────── */
+  .opener-callout {
+    background:var(--deep); border-radius:18px; padding:44px 48px;
+    margin-bottom:64px; position:relative; overflow:hidden;
+  }
+  .opener-callout::after { content:''; position:absolute; bottom:-40px; right:-40px; width:180px; height:180px; border-radius:50%; background:rgba(192,85,69,0.1); }
+  .opener-callout-eyebrow { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--blush-deep); margin-bottom:14px; font-weight:600; }
+  .opener-callout p { font-family:'Cormorant Garamond',serif; font-size:21px; font-style:italic; color:rgba(255,255,255,0.82); line-height:1.65; margin-bottom:16px; }
+  .opener-callout p:last-of-type { margin-bottom:0; font-size:16px; font-style:normal; color:rgba(255,255,255,0.50); font-family:'DM Sans',sans-serif; }
+
+  /* ── SECTION BLOCKS ───────────────────────────────────────── */
+  .terms-section { margin-bottom:72px; scroll-margin-top:80px; }
+  .section-header { display:flex; align-items:flex-start; gap:20px; margin-bottom:28px; padding-bottom:20px; border-bottom:1px solid var(--border); }
+  .section-num { font-family:'Playfair Display',serif; font-size:42px; font-weight:700; color:var(--terracotta); opacity:0.18; line-height:1; flex-shrink:0; width:56px; }
+  .section-title-group { }
+  .section-tag { font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--terracotta); font-weight:600; margin-bottom:6px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(22px,2.5vw,30px); color:var(--deep); font-weight:700; line-height:1.15; }
+  .section-title em { font-style:italic; color:var(--terracotta); }
+
+  /* Body text inside sections */
+  .terms-section p { font-size:15px; line-height:1.85; color:var(--ink); opacity:0.72; margin-bottom:18px; }
+  .terms-section p:last-child { margin-bottom:0; }
+  .terms-section p strong { color:var(--deep); opacity:1; font-weight:600; }
+  .terms-section a { color:var(--terracotta); }
+
+  /* Clause cards — key terms presented visually */
+  .clause-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+  .clause-card { background:var(--warm-white); border:1px solid var(--border); border-radius:12px; padding:22px 24px; border-left:4px solid var(--terracotta); }
+  .clause-card.sage { border-left-color:var(--sage); }
+  .clause-card.gold { border-left-color:var(--gold); }
+  .clause-label { font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--terracotta); margin-bottom:7px; font-weight:600; }
+  .clause-card.sage .clause-label { color:var(--sage); }
+  .clause-card.gold .clause-label { color:var(--gold); }
+  .clause-value { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; color:var(--deep); line-height:1.2; margin-bottom:6px; }
+  .clause-detail { font-size:13px; color:var(--ink); opacity:0.58; line-height:1.6; }
+
+  /* Clause table (for pricing tiers, etc.) */
+  .clause-table { width:100%; border-collapse:collapse; margin:24px 0; border-radius:12px; overflow:hidden; }
+  .clause-table th { background:var(--deep); color:#fff; font-size:11px; letter-spacing:0.12em; text-transform:uppercase; padding:13px 18px; text-align:left; font-weight:600; }
+  .clause-table td { padding:13px 18px; font-size:14px; border-bottom:1px solid var(--border); color:var(--ink); opacity:0.78; }
+  .clause-table tr:last-child td { border-bottom:none; }
+  .clause-table tr:nth-child(even) td { background:var(--rose-dust); opacity:1; }
+  .clause-table .highlight { color:var(--terracotta); font-weight:600; opacity:1 !important; }
+
+  /* Inline bullet-style clauses */
+  .clause-list { list-style:none; margin:20px 0; display:flex; flex-direction:column; gap:11px; }
+  .clause-list li { display:flex; align-items:flex-start; gap:14px; font-size:14px; line-height:1.7; color:var(--ink); opacity:0.7; }
+  .clause-list li::before { content:'—'; color:var(--terracotta); font-weight:700; flex-shrink:0; margin-top:1px; }
+
+  /* Warning / highlight note */
+  .terms-note { background:var(--rose-dust); border:1px solid var(--border-mid); border-radius:10px; padding:18px 22px; margin:20px 0; display:flex; gap:14px; align-items:flex-start; }
+  .terms-note-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+  .terms-note-body { font-size:13px; line-height:1.7; color:var(--ink); opacity:0.72; }
+  .terms-note-body strong { color:var(--deep); opacity:1; }
+
+  /* Quote pull */
+  .terms-quote { border-left:4px solid var(--terracotta); padding:18px 28px; margin:28px 0; }
+  .terms-quote p { font-family:'Cormorant Garamond',serif; font-size:20px; font-style:italic; color:var(--deep); opacity:0.8 !important; margin:0; line-height:1.55; }
+  .terms-quote-source { font-size:11px; color:var(--terracotta); letter-spacing:0.1em; text-transform:uppercase; margin-top:8px; font-weight:600; display:block; }
+
+  /* ── DIVIDER ─────────────────────────────────────────────── */
+  .terms-divider { border:none; border-top:1px solid var(--border); margin:0 0 64px; }
+
+  /* ── PROCESS STEPS ───────────────────────────────────────── */
+  .process-steps { display:flex; flex-direction:column; gap:0; margin:24px 0; }
+  .process-step { display:grid; grid-template-columns:52px 1fr; gap:20px; padding-bottom:32px; position:relative; }
+  .process-step:not(:last-child)::after { content:''; position:absolute; left:25px; top:46px; bottom:0; width:2px; background:var(--border); }
+  .process-step-num { width:50px; height:50px; border-radius:50%; background:var(--terracotta); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:18px; color:#fff; font-weight:700; flex-shrink:0; z-index:1; }
+  .process-step-body { padding-top:10px; }
+  .process-step-title { font-size:15px; font-weight:600; color:var(--deep); margin-bottom:7px; }
+  .process-step-desc { font-size:13px; line-height:1.7; color:var(--ink); opacity:0.62; }
+
+  /* ── FINAL CTA SECTION ───────────────────────────────────── */
+  .terms-cta { background:var(--deep); border-radius:20px; padding:56px 48px; text-align:center; margin-top:24px; position:relative; overflow:hidden; }
+  .terms-cta::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(192,85,69,0.15) 0%, transparent 70%); }
+  .terms-cta h3 { font-family:'Playfair Display',serif; font-size:clamp(26px,3vw,40px); color:#fff; margin-bottom:14px; position:relative; z-index:1; }
+  .terms-cta h3 em { font-style:italic; color:var(--blush-deep); }
+  .terms-cta p { font-size:15px; color:rgba(255,255,255,0.52); line-height:1.7; margin-bottom:36px; max-width:480px; margin-left:auto; margin-right:auto; position:relative; z-index:1; }
+  .terms-cta-btns { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; position:relative; z-index:1; }
+  .btn-primary { background:var(--terracotta); color:#fff; padding:15px 34px; font-size:12px; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; border:none; border-radius:4px; cursor:pointer; transition:all 0.25s; text-decoration:none; display:inline-block; }
+  .btn-primary:hover { background:#9e3a2a; transform:translateY(-2px); }
+  .btn-ghost { background:transparent; color:rgba(255,255,255,0.75); padding:15px 34px; font-size:12px; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; border:1.5px solid rgba(255,255,255,0.2); border-radius:4px; cursor:pointer; transition:all 0.25s; text-decoration:none; display:inline-block; }
+  .btn-ghost:hover { background:rgba(255,255,255,0.07); color:#fff; }
+
+  /* ── PRINT STYLES ─────────────────────────────────────────── */
+  @media print {
+    .topbar,.terms-sidebar,.terms-cta,.print-btn,.topbar-cta { display:none !important; }
+    .terms-layout { grid-template-columns:1fr; padding:0; }
+    .terms-content { padding:0; }
+    body { background:#fff; }
+    .terms-hero { background:var(--deep); -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+
+  /* ── RESPONSIVE ───────────────────────────────────────────── */
+  @media (max-width:960px) {
+    .terms-layout { grid-template-columns:1fr; padding:0 24px 60px; }
+    .terms-sidebar { display:none; }
+    .terms-content { padding:40px 0; }
+    .topbar { padding:14px 24px; }
+    .terms-hero { padding:60px 24px 50px; }
+    .clause-grid { grid-template-columns:1fr; }
+    .opener-callout { padding:32px 28px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <a href="puffycompanion-wholesale-v5.html" class="topbar-logo">Puffy<span>Companion</span></a>
+  <div class="topbar-links">
+    <a href="puffycompanion-wholesale-v5.html">← Back to Wholesale Home</a>
+    <a href="puffycompanion-wholesale-v5.html#collection">Collection</a>
+    <button class="print-btn" onclick="window.print()">⎙ Print / Save PDF</button>
+    <a href="puffycompanion-wholesale-v5.html#booking" class="topbar-links topbar-cta">Book a Call →</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="terms-hero">
+  <div class="terms-hero-inner">
+    <div class="terms-hero-eyebrow">Wholesale Partnership Programme</div>
+    <h1>Wholesale Terms &<br><em>Partnership Guide</em></h1>
+    <p class="terms-hero-sub">These terms are designed to protect your investment, your margins, and the exclusivity that makes Puffy Companion worth stocking.</p>
+    <div class="terms-meta">
+      <div class="terms-meta-item"><div class="terms-meta-label">Effective Date</div><div class="terms-meta-value">January 2026</div></div>
+      <div class="terms-meta-item"><div class="terms-meta-label">Version</div><div class="terms-meta-value">Season 1 — 2026</div></div>
+      <div class="terms-meta-item"><div class="terms-meta-label">Enquiries</div><div class="terms-meta-value">puffycompanion@gmail.com</div></div>
+      <div class="terms-meta-item"><div class="terms-meta-label">Response Time</div><div class="terms-meta-value">Within 24 hours</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- LAYOUT -->
+<div class="terms-layout">
+
+  <!-- SIDEBAR -->
+  <nav class="terms-sidebar">
+    <div class="toc-title">Contents</div>
+    <ul class="toc-list">
+      <li class="toc-item"><a class="toc-link active" href="#s-philosophy" onclick="setActive(this)"><span class="toc-num">01.</span>Partnership Philosophy</a></li>
+      <li class="toc-item"><a class="toc-link" href="#s-eligibility" onclick="setActive(this)"><span class="toc-num">02.</span>Who We Partner With</a></li>
+      <li class="toc-item"><a class="toc-link" href="#s-onboarding" onclick="setActive(this)"><span class="toc-num">03.</span>Application & Onboarding</a></li>
+      <div class="toc-sep"></div>
+      <li class="toc-item"><a class="toc-link" href="#s-pricing" onclick="setActive(this)"><span class="toc-num">04.</span>Wholesale Pricing</a></li>
+... (file continues)
